@@ -2,6 +2,7 @@ project:
   type: website
   render:
     - "index.qmd"
+  output-dir: docs
 
 #metadata info
 website:
