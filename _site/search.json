@@ -1,0 +1,16 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "2026 Reading Journey Review Interactive",
+    "section": "",
+    "text": "The plot below is an interactive graph of the books and short stories I read in 2026.\nEach dot represents one publication color-coded by the author’s background across male and female authors.\nYou can hover over each dot to show information on the title, author name1,2, and original year of publication."
+  },
+  {
+    "objectID": "index.html#footnotes",
+    "href": "index.html#footnotes",
+    "title": "2026 Reading Journey Review Interactive",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nThe AI Con: How to Fight Big Tech’s Hype and Create the Future We Want is the only book among the other books to have two authors. I decided to only report the first author for the interactive graph for simplicity in data processing.↩︎\nIn the case of Chinese and Taiwanese authors, the Chinese characters are first displayed followed by the English name.↩︎"
+  }
+]

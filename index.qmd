@@ -1,0 +1,69 @@
+---
+title: "2026 Reading Journey Review Interactive"
+execute: 
+  echo: false
+editor: visual
+---
+
+```{r, message=FALSE, warning=FALSE}
+## load packages
+library(tidyverse)
+library(extrafont)
+library(readxl)
+library(ggbeeswarm)
+library(ggiraph)
+
+## load data
+dat <- read_xlsx("data/books_data.xlsx", col_names = TRUE, na = "-")
+
+## create color categories
+
+# author background
+background_colors <- c("Egyptian-American" = "#855C75", "American" = "#D9AF6B", "Czech-Jewish" = "#AF6458", "Russian"  = "#736F4C", "Chinese" = "#661100", "Swedish" = "#68855C", "Canadian" = "#9C9C5E", "Taiwanese" = "#0f5960")
+
+# add values for the tooltop; paste the custom text and the variable together
+dat$tooltip_cus <- c(paste0("Title: ", dat$Book_Name, "\n Author: ", dat$Author_Name_1, "\n Year: ", dat$Year_Published))
+
+
+```
+
+The plot below is an interactive graph of the books and short stories I read in 2026.
+
+Each dot represents one publication color-coded by the author's background across male and female authors.
+
+You can hover over each dot to show information on the title, author name[^1]^,^[^2], and original year of publication.
+
+[^1]: *The AI Con: How to Fight Big Tech’s Hype and Create the Future We Want* is the only book among the other books to have two authors. I decided to only report the first author for the interactive graph for simplicity in data processing.
+
+[^2]: In the case of Chinese and Taiwanese authors, the Chinese characters are first displayed followed by the English name.
+
+```{r interactive}
+
+#create the graph for the interactive version
+beeinter<-ggplot(dat, aes(x = Author_Gender_1, y = Year_Published, color = Author_Background_1))+
+  geom_quasirandom_interactive(aes(tooltip = tooltip_cus, data_id = Book_Name),
+                                   size = 2.5, hover_nearest = FALSE, width = .1)+
+  scale_color_manual_interactive(values = background_colors)+
+  coord_flip()+
+  scale_y_continuous(breaks = seq(1830, 2030, by = 25), sec.axis = dup_axis())+
+  labs(x = "", y = "Original Publication Year", color = "Author's Background", caption = "@JessTea")+
+theme(plot.margin = margin(t = 10, r = 10, b = 10, l = 10, unit = "pt"),
+      panel.grid = element_blank(),
+      panel.grid.major.x  = element_line(color = "#d8d8d8", linewidth = .5),
+      plot.background = element_rect(fill = "#fff2f2", color = "#fff2f2", linewidth = .5),
+      panel.background = element_rect(fill = "#fff2f2", color = "#fff2f2", linewidth = .5),
+      text = element_text(size = 12, family = "SimHei"),
+      plot.title = element_text(),
+      axis.ticks = element_blank(),
+      legend.position="bottom",
+      legend.background = element_rect(fill = "#fff2f2", color = "#fff2f2", linewidth = .5))
+
+girafe(ggobj = beeinter, bg = "#fff2f2",
+       options = list(
+         opts_tooltip(use_fill = TRUE),
+         opts_hover(css = "stroke-width:5px;", linked = TRUE),
+         opts_hover_inv(css = "opacity:0.4;"),
+         opts_zoom(max =1)))
+
+
+```
